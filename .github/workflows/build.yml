@@ -1,0 +1,29 @@
+name: Build Souq Iraq APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Extract Flutter project
+        run: |
+          unzip -o Souq_Iraq_Flutter.zip
+          cd souq_iraq
+          flutter create --platforms=android .
+          flutter pub get
+          flutter build apk --release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Souq-Iraq-APK
+          path: souq_iraq/build/app/outputs/flutter-apk/app-release.apk
